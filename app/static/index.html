@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Knowledge Brain | Support desk</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">BUSINESS LABS · APPLIED AI MVP</p>
+          <h1>Knowledge Brain</h1>
+          <p class="subhead">Answers grounded in product help articles, with a human fallback.</p>
+        </div>
+        <div class="status" id="health-status">Checking service…</div>
+      </header>
+
+      <section class="layout">
+        <div class="panel conversation">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">SUPPORT ASSISTANT</p>
+              <h2>Ask a product question</h2>
+            </div>
+            <span class="badge">Sources included</span>
+          </div>
+          <form id="ask-form">
+            <label for="question">What do you need help with?</label>
+            <textarea id="question" minlength="5" maxlength="1000" required
+              placeholder="Example: Can I email all imported contacts?"></textarea>
+            <button type="submit" id="ask-button">Find an answer</button>
+          </form>
+          <div id="answer-area" aria-live="polite"></div>
+          <section id="expert-form-wrap" class="expert-form hidden">
+            <h3>Human expert follow-up</h3>
+            <p>Add the verified answer; it becomes searchable knowledge for the next question.</p>
+            <label for="expert-answer">Verified answer</label>
+            <textarea id="expert-answer" minlength="8" maxlength="5000"></textarea>
+            <button id="save-expert-answer" type="button" class="secondary">Save expert answer</button>
+          </section>
+        </div>
+
+        <aside class="panel operations">
+          <p class="eyebrow">KNOWLEDGE OPERATIONS</p>
+          <h2>Keep the brain fresh</h2>
+          <p class="muted">A small, polite sitemap sync updates a limited number of changed pages each run.</p>
+          <div class="stats">
+            <div><strong id="article-count">—</strong><span>active articles</span></div>
+            <div><strong id="task-count">—</strong><span>open expert tasks</span></div>
+          </div>
+          <label for="sync-limit">Maximum pages this run</label>
+          <select id="sync-limit">
+            <option value="5">5 pages</option>
+            <option value="8" selected>8 pages</option>
+            <option value="15">15 pages</option>
+            <option value="25">25 pages</option>
+          </select>
+          <button id="sync-button" class="secondary" type="button">Sync changed articles</button>
+          <p id="sync-status" class="small muted">Demo articles are ready. Sync is manual in this MVP.</p>
+          <div class="note">
+            <strong>Prototype boundaries</strong>
+            <p>Text retrieval only. Image OCR, daily scheduling, inbox automation and meeting scopes are future work.</p>
+          </div>
+          <a class="api-link" href="/docs" target="_blank" rel="noreferrer">Explore the REST API ↗</a>
+        </aside>
+      </section>
+      <footer>Built to show the evidence behind an answer—not just generate one.</footer>
+    </main>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
